@@ -168,8 +168,10 @@
     const dislodge = phase(time,3.23,3.69);
     const grow = phase(time,3.71,4.10);
     const board = phase(time,3.86,4.17);
-    const rise = phase(time,4.16,4.70);
-    const settle = phase(time,4.70,5.14);
+    const opening = phase(time,4.18,4.42);
+    const rise = phase(time,4.42,4.70);
+    const glide = phase(time,4.70,4.96);
+    const settle = phase(time,4.96,5.14);
     const winterDose = phase(time,5.13,5.50);
     const clear = phase(time,5.25,5.47);
     const cellX = 218, rim = 101, cellWidth = 106;
@@ -188,9 +190,10 @@
     const carrierY = 67 + 3*Math.sin(time*9) - 15*crawl - 8*leaving;
     const carrierSize = 1.10;
     const firstX = carrierX - 8*carrierSize, firstY = carrierY - 14*carrierSize;
-    const newX = 274 - 18*rise - 59*settle;
+    // Clear the cap vertically, then cross the rim before descending beside the cell.
+    const newX = 274 - 92*glide;
     const newY = 132 - 70*rise + 75*settle;
-    const newSize = .68 + .35*rise - .22*settle;
+    const newSize = .68 + .35*rise - .22*glide;
 
     // The original worker carries two mites. One enters the brood cell.
     bee(carrierX,carrierY,carrierSize,time,{startle:time>3.27 && time<3.84});
@@ -226,7 +229,6 @@
 
     // Workers cap this same cell. The cap splits as the bee chews through.
     if (seal > 0 && winter < 1) {
-      const opening = phase(time,4.18,4.49);
       const appear = Math.round(seal * (cellWidth + 8));
       const gap = Math.round((cellWidth + 8) * opening * .72);
       const remnant = Math.round((cellWidth + 8 - gap) / 2);
