@@ -5,12 +5,18 @@
   const stage = story.querySelector('.hive-stage');
   const beats = [...story.querySelectorAll('.hive-beat')];
   const canvases = beats.map(beat => beat.querySelector('canvas'));
-  const frames = canvases.map(frame => {
-    const canvas = frame.cloneNode();
-    canvas.removeAttribute('role');
-    canvas.removeAttribute('aria-label');
-    stage.append(canvas);
-    return canvas;
+  const frame = document.createElement('canvas');
+  frame.width = 360;
+  frame.height = 202;
+  stage.append(frame);
+  const subtitles = beats.map(beat => {
+    const caption = document.createElement('div');
+    caption.className = 'hive-caption';
+    for (const line of beat.querySelectorAll('.hive-caption h2, .hive-caption p')) {
+      caption.append(line.cloneNode(true));
+    }
+    stage.append(caption);
+    return caption;
   });
   const width = 360, height = 202;
   const clamp = (n, max = 1) => Math.max(0, Math.min(max, n));
@@ -106,9 +112,11 @@
       }
       rect(5, -9, 14, 15, '#f3d7a0');
       rect(9, -4, 5, 2, '#735144');
-      if (pupa) {
-        rect(-10, -7, 15, 9, '#c29e79'); rect(-12, -8, 16, 5, cream);
-        rect(3, 7, 12, 3, '#a47658');
+      if (pupa > 0) {
+        const wing = Math.round(15*pupa);
+        rect(5-wing, -7, wing, 9, '#c29e79');
+        rect(4-wing, -8, wing, 5, cream);
+        rect(3, 7, Math.round(12*pupa), 3, '#a47658');
       }
     });
   }
@@ -144,95 +152,132 @@
     rect(x+3,y-4,w-6,3,lightWax);
     for(let i=0;i<w-8;i+=15) rect(x+6+i,y+2,5,2,'#d18339');
   }
-  function dust(x, y, p, direction = 1) {
-    for (let i=0; i<16; i++) {
-      const offset = (11*i + Math.round(110*p)) % 117;
-      rect(x+direction*offset, y + (23*i)%39, i%4===0 ? 4 : 2, 2, i%3===0 ? '#d4fff0' : blue);
-    }
-  }
-
-  function render(canvas, shot, progress) {
+  // A single stage and a single clock keep the cell and the characters in place
+  // while the captions advance. Every path can be scrubbed in either direction.
+  function render(canvas, time) {
     g = canvas.getContext('2d');
     if (!g) return;
-    const p = ease(progress);
-    backdrop(shot===5);
-    if (shot === 0) {
-      chamber(273, 113, 70, 47);
-      larva(310, 135, .78);
-      const x=mix(199,264,p), y=89+4*Math.sin(p*7);
-      bee(x,y,1.54,p);
-      mite(x-7,y-21,.78,p*.15);
-      if (p>.53) mark(x+48,y-28,lightWax,false);
-    } else if (shot === 1) {
-      chamber(208, 91, 125, 67);
-      larva(285,129,1.15);
-      const jump=phase(p,.12,.52), sneak=phase(p,.49,.91);
-      bee(mix(181,171,p),mix(65,48,p),.76,p);
-      mite(mix(174,228,jump)+44*sneak,65+56*jump-29*Math.sin(Math.PI*jump),.79,p);
-      if(p>.4) mark(303,104,cream,false);
-    } else if (shot === 2) {
-      chamber(205, 92, 124, 66);
-      cap(202, mix(51,90,phase(p,.02,.44)), 130);
-      larva(282,126,1.09,true);
-      mite(225,129,.76,p);
-      for(let i=0;i<3;i++) if(p>.36+i*.12) {
-        rect(243+i*6,137-i%2*3,4,5,'#ba875e');
-        rect(243+i*6,136-i%2*3,3,4,cream);
-      }
-    } else if (shot === 3) {
-      chamber(205, 91, 124, 67);
-      cap(202,89,130);
-      larva(282,127,1.08,true); mite(225,132,.73,0);
-      mite(246,139,.41,.08);
-      const hit=phase(p,.28,.86), x=253+18*hit, y=52-6*hit;
-      bee(x,y,.94,p,{startle:p>.28});
-      if(p>.14) dust(152,35,p);
-      if (hit<.94) mite(x-7+47*hit,y-13-22*hit,.56,p,true);
-      if(p>.34 && p<.88) mark(281+Math.round(43*hit),24,blue);
-    } else if (shot === 4) {
-      chamber(219, 91, 108, 68);
-      const rise=phase(p,.13,.82);
-      const x=269-24*rise, y=102-53*rise;
-      bee(x,y,1.26,p,{tired:true,flip:true});
-      mite(x+11,y-17,.73,p*.12); mite(x+29,y-13,.42,p*.11);
-      cap(212,90,43);
-      cap(290,90,43);
-      if (rise<.35) cap(249,90,48);
-      if(rise>.25) for(let i=0;i<6;i++) {
-        const spread=Math.round(25*rise);
-        rect(265+(i-3)*spread/2,82+(i%2?-spread:spread),5,4,i%2?wax:lightWax);
-      }
-      if (rise>.68) { mark(195,30,cream,false); mark(186,42,'#c1b284',false); }
-    } else {
-      chamber(258, 46, 72, 37); chamber(259,109,70,35);
-      for(let i=0;i<3;i++) {
-        const x=179+(i%2)*40, y=110+Math.floor(i/2)*40;
-        bee(x,y,.67,p,{startle:p>.48,flip:true});
-        if (p<.82) mite(x+6+46*phase(p,.46,.81),y-12-24*phase(p,.46,.81),.43,p,true);
-      }
-      if (p>.26) dust(139,75,p); if(p>.38) dust(138,121,p+.28);
+
+    const winter = phase(time,4.89,5.21);
+    const enter = phase(time,1.02,1.47);
+    const crawl = phase(time,1.45,1.92);
+    const seal = phase(time,2.01,2.34);
+    const develop = phase(time,2.37,2.89);
+    const hatch = phase(time,2.77,3.06);
+    const dose = phase(time,3.06,3.58);
+    const dislodge = phase(time,3.23,3.69);
+    const grow = phase(time,3.71,4.10);
+    const board = phase(time,3.86,4.17);
+    const rise = phase(time,4.16,4.70);
+    const settle = phase(time,4.70,5.14);
+    const winterDose = phase(time,5.13,5.50);
+    const clear = phase(time,5.25,5.47);
+    const cellX = 218, rim = 101, cellWidth = 106;
+
+    backdrop(false);
+    if (winter > 0) {
+      g.globalAlpha = winter;
+      backdrop(true);
+      g.globalAlpha = 1;
     }
+    chamber(cellX,rim,cellWidth,57);
+
+    const arriving = phase(time,0,1.04);
+    const leaving = phase(time,3.56,4.32);
+    const carrierX = 181 + 45*arriving - 27*crawl + 196*leaving;
+    const carrierY = 67 + 3*Math.sin(time*9) - 15*crawl - 8*leaving;
+    const carrierSize = 1.10;
+    const firstX = carrierX - 8*carrierSize, firstY = carrierY - 14*carrierSize;
+    const newX = 274 - 18*rise - 59*settle;
+    const newY = 132 - 70*rise + 75*settle;
+    const newSize = .68 + .35*rise - .22*settle;
+
+    // The original worker carries two mites. One enters the brood cell.
+    bee(carrierX,carrierY,carrierSize,time,{startle:time>3.27 && time<3.84});
+    const exposedX = carrierX - 20 + 129*dislodge;
+    const exposedY = carrierY + 4 - 49*dislodge;
+    if (time < 3.76) {
+      g.globalAlpha = 1 - phase(time,3.42,3.76);
+      mite(exposedX,exposedY,.44,time,time>3.23);
+      g.globalAlpha = 1;
+    }
+
+    const motherX = mix(mix(firstX,228,enter) + 13*crawl,newX+5*newSize,board) + 48*clear;
+    const motherY = mix(mix(firstY,97,enter) - 24*Math.sin(Math.PI*enter) + 40*crawl,newY-12*newSize,board) - 50*clear;
+    const daughterX = mix(256,newX+21*newSize,board) + 69*clear;
+    const daughterY = mix(141,newY-10*newSize,board) - 37*clear;
+
+    g.globalAlpha = 1-grow;
+    larva(282,133,1.02,develop);
+    g.globalAlpha = grow;
+    bee(newX,newY,newSize,time,{flip:true,tired:settle<.54,startle:winterDose>.33});
+    g.globalAlpha = 1;
+
+    for (let i=0;i<3;i++) {
+      g.globalAlpha = phase(time,2.34+i*.09,2.58+i*.06)*(1-hatch);
+      rect(249+i*5,139-i%2*3,3,4,cream);
+    }
+    g.globalAlpha = 1 - phase(time,5.40,5.50);
+    const accompanying = .59 - .06*board;
+    mite(motherX,motherY,accompanying,time,clear>.15);
+    g.globalAlpha *= hatch;
+    mite(daughterX,daughterY,.39,time,clear>.15);
+    g.globalAlpha = 1;
+
+    // Workers cap this same cell. The cap splits as the bee chews through.
+    if (seal > 0 && winter < 1) {
+      const opening = phase(time,4.18,4.49);
+      const appear = Math.round(seal * (cellWidth + 8));
+      const gap = Math.round((cellWidth + 8) * opening * .72);
+      const remnant = Math.round((cellWidth + 8 - gap) / 2);
+      g.globalAlpha = 1-winter;
+      if (gap===0) {
+        cap(cellX-4,rim,appear);
+      } else {
+        cap(cellX-4,rim,remnant);
+        cap(cellX+cellWidth+4-remnant,rim,remnant);
+      }
+      if(opening>0 && opening<1) for(let i=0;i<7;i++) {
+        const dx = Math.round((i-3)*opening*13);
+        const dy = Math.round(-44*Math.sin(Math.PI*opening) + (i%2===0 ? 12 : -4)*opening);
+        rect(271+dx,rim+dy,3+i%3,3,i%2?wax:lightWax);
+      }
+      g.globalAlpha = 1;
+    }
+
+    treatment(dose,145,15,199,56);
+    treatment(winterDose,354,88,-179,66);
+    if (time>3.25 && time<3.64) mark(253,17,blue);
+    if (time>4.37 && time<4.85) mark(newX-39,newY-27,cream,false);
+    if (time>5.29 && time<5.47) mark(newX-36,newY-29,blue);
+  }
+
+  function treatment(progress, x, y, distance, spread) {
+    if (progress<=0 || progress>=1) return;
+    for (let i=0; i<21; i++) {
+      const q = clamp((progress-i*.017)/.64);
+      g.globalAlpha = Math.min(1,q*8,(1-q)*6);
+      rect(Math.round(x+distance*q),y+(17*i)%spread,i%4===0?4:2,2,i%3===0?'#d4fff0':blue);
+    }
+    g.globalAlpha = 1;
   }
 
   let pending = false;
+  let lastTime = -1;
   function paint() {
     pending = false;
     if (motion.matches) return;
-    const camera = stage.offsetHeight / 2;
-    const tops = beats.map(beat => beat.getBoundingClientRect().top);
-    if (tops[0] > camera || tops.at(-1) < -stage.offsetHeight) return;
-    const fades = tops.map((top,i) => i ? ease(clamp((camera-top)/(camera*.84)+.5)) : 1);
-    const base = fades.lastIndexOf(1);
-    for (let i = 0; i < frames.length; i++) {
-      const visible = i >= base && fades[i] > 0;
-      frames[i].style.opacity = visible ? fades[i] : 0;
-      if (visible) {
-        const progress = i === 0
-          ? -tops[i] / (beats[i].offsetHeight * .78)
-          : (camera-tops[i]) / beats[i].offsetHeight;
-        render(frames[i], i, clamp(progress));
-      }
-    }
+    const bounds = story.getBoundingClientRect();
+    if (bounds.bottom <= 0 || bounds.top > innerHeight) return;
+    const time = Math.min(5.53, Math.max(0,-bounds.top/beats[0].offsetHeight));
+    if (time === lastTime) return;
+    lastTime = time;
+    render(frame,time);
+    const chapter = Math.floor(time);
+    const local = time-chapter;
+    const appear = chapter===0 ? 1 : phase(local,0,.12);
+    const fade = chapter===subtitles.length-1 ? 1 : 1-phase(local,.88,1);
+    subtitles.forEach((caption,i) => {caption.style.opacity = i===chapter ? appear*fade : 0;});
   }
   function schedule() {
     if (pending || motion.matches) return;
@@ -241,10 +286,11 @@
   }
   function syncMotion() {
     story.classList.toggle('is-playing', !motion.matches);
+    lastTime = -1;
     paint();
   }
-  const freeze = [.52,.7,.8,.59,.83,.6];
-  canvases.forEach((canvas,i) => render(canvas, i, freeze[i]));
+  const stills = [.75,1.61,2.62,3.34,4.63,5.31];
+  canvases.forEach((canvas,i) => render(canvas,stills[i]));
   motion.addEventListener('change', syncMotion);
   addEventListener('scroll', schedule, {passive:true});
   addEventListener('resize', schedule);

@@ -79,9 +79,32 @@
   overflow: hidden;
   pointer-events: none;
 }
-.hive-story.is-playing .hive-stage canvas { opacity: 0; }
 .hive-story.is-playing .hive-beat { min-height: 105svh; z-index: 1; pointer-events: none; }
-.hive-story.is-playing .hive-beat:last-child { min-height: 100svh; }
+.hive-story.is-playing .hive-beat:last-child { min-height: 158svh; }
+.hive-stage .hive-caption {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  padding: 0;
+  transform: translateY(-50%);
+  opacity: 0;
+}
+.hive-story.is-playing .hive-beat .hive-caption :is(h2, p) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.hive-story.is-playing .hive-beat:last-child .hive-caption {
+  position: sticky;
+  top: 85svh;
+  align-self: start;
+  margin-top: 85svh;
+  padding: 0;
+}
+.hive-story.is-playing .hive-beat:last-child a { margin: 0; }
 .hive-story.is-playing .hive-beat::before { display: none; }
 .hive-story.is-playing .hive-beat > canvas { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .hive-story.is-playing .hive-beat a { pointer-events: auto; }
