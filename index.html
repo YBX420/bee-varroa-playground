@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bees and Varroa mites: when to treat</title>
-<meta name="description" content="Place two mite treatments on a year wheel and see whether an infested honey bee colony survives.">
+<title>When should you treat for Varroa?</title>
+<meta name="description" content="Pick two treatment dates and see how the honey bee colony fares in our model.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@600&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -106,62 +106,62 @@ footer{border-top:1px solid var(--rule);padding:20px 0 40px;font-size:13px;color
 <link rel="stylesheet" href="intro/story.css?v=one-take">
 </head>
 <body>
-<section class="hive-story" aria-label="A Varroa mite’s trip through the hive">
+<section class="hive-story" aria-label="Inside the hive">
   <div class="hive-stage" aria-hidden="true"></div>
   <div class="hive-script">
     <div class="hive-beat">
-      <canvas width="360" height="202" role="img" aria-label="A smug red mite rides on a golden pixel bee above an open brood cell."></canvas>
+      <canvas width="360" height="202" role="img" aria-label="A red mite rides on a worker bee above an open brood cell."></canvas>
       <div class="hive-caption">
         <h2>Taxi!</h2>
-        <p>A Varroa mite catches a ride on a worker bee headed for the nursery.</p>
+        <p>That little red thing is a Varroa mite. The worker is giving it a lift to the brood cells.</p>
       </div>
       <div class="hive-controls">
-        <span>Scroll to follow the mite ↓</span>
-        <a href="#yearWheel">Go to the simulation ↓</a>
+        <span>Scroll to see where it goes ↓</span>
+        <a href="#yearWheel">Skip to the model ↓</a>
       </div>
     </div>
     <div class="hive-beat">
       <canvas width="360" height="202" role="img" aria-label="The red mite climbs down the wax rim toward a curled larva."></canvas>
       <div class="hive-caption">
-        <h2>Hold the door!</h2>
-        <p>The mite slips off the bee and crawls into a brood cell before the workers seal it.</p>
+        <h2>Just made it.</h2>
+        <p>The mite drops off the bee and ducks into a cell with a larva, just before the workers put the wax lid on.</p>
       </div>
     </div>
     <div class="hive-beat">
-      <canvas width="360" height="202" role="img" aria-label="A cutaway shows the wax cap over a developing bee, a mother mite and her eggs."></canvas>
+      <canvas width="360" height="202" role="img" aria-label="A pupa, a mother mite and her eggs under a wax cap."></canvas>
       <div class="hive-caption">
-        <h2>Do not disturb.</h2>
-        <p>Under the wax cap, the larva becomes a pupa. The mite lays eggs in the same cell.</p>
+        <h2>Room for a few more.</h2>
+        <p>The larva turns into a pupa. Right next to it, the mite lays her eggs.</p>
       </div>
     </div>
     <div class="hive-beat">
-      <canvas width="360" height="202" role="img" aria-label="Cyan treatment particles reach a mite on a worker bee while the mites beneath the intact wax cap stay sheltered."></canvas>
+      <canvas width="360" height="202" role="img" aria-label="Treatment reaches the mite on the adult bee. The wax cap shelters the others."></canvas>
       <div class="hive-caption">
         <h2>“Missed me.”</h2>
-        <p>A dose kills most mites riding on adult bees. The ones under wax survive.</p>
+        <p>The dose gets most of the mites on adult bees. The wax cap keeps it out of the cell.</p>
       </div>
     </div>
     <div class="hive-beat">
-      <canvas width="360" height="202" role="img" aria-label="A sleepy-looking new bee climbs through a broken wax cap carrying the mother mite and a smaller daughter."></canvas>
+      <canvas width="360" height="202" role="img" aria-label="A new bee climbs out through a gap in the wax cap with two mites on its back."></canvas>
       <div class="hive-caption">
-        <h2>Two riders. One brain cell.</h2>
-        <p>Around day 21, the new bee chews its way out. The mother mite and any surviving daughters hitch a ride.</p>
+        <h2>Day one on the job.</h2>
+        <p>About 21 days after the egg was laid, the new bee chews its way out. The mother mite and any daughters that survived leave with it.</p>
       </div>
     </div>
     <div class="hive-beat">
-      <canvas width="360" height="202" role="img" aria-label="Workers huddle by empty cells in the winter hive while blue treatment particles sweep toward mites on their backs."></canvas>
+      <canvas width="360" height="202" role="img" aria-label="Treatment reaches the mites riding on a bee beside an empty cell."></canvas>
       <div class="hive-caption">
-        <h2>No hiding place</h2>
-        <p>In broodless winter, mites lose their shelter. The same dose can reach nearly all of them in the model.</p>
-        <a href="#yearWheel">Choose your treatment days ↓</a>
+        <h2>Nowhere to hide.</h2>
+        <p>When there’s no brood, the mites are out on the adult bees. In our model, that puts nearly all of them within reach of a dose.</p>
+        <a href="#yearWheel">Pick two dates ↓</a>
       </div>
     </div>
   </div>
 </section>
 <script src="intro/story.js?v=one-take-exit" defer></script>
 <header class="top"><div class="wrap">
-  <h1>Two mite treatments a year: which days?</h1>
-    <p>Mites arrive in early May. Pick two treatment days. Does the colony survive?</p>
+  <h1>You get two treatments a year. When do you use them?</h1>
+    <p>We start with mites arriving in early May. Pick two dates and see if the colony makes it through the year.</p>
 </div></header>
 
 <main class="wrap">
@@ -169,7 +169,7 @@ footer{border-top:1px solid var(--rule);padding:20px 0 40px;font-size:13px;color
     <div class="wheelbox">
       <svg id="wheel" viewBox="-24 -24 508 508" role="img" aria-labelledby="wheel-title wheel-desc" tabindex="0">
         <title id="wheel-title">The year wheel</title>
-        <desc id="wheel-desc">One turn is one year. The green outer ring is colony size; the orange inner ring is the number of mites, dark orange on adult bees and light orange hidden in brood cells. The warm arc is the brood season; green pins are treatment days.</desc>
+        <desc id="wheel-desc">One turn covers a year. The green outer ring shows adult bees. The orange inner ring shows mites, dark for those on bees and light for those in brood cells. The pale arc marks brood season, and green pins mark treatment dates.</desc>
       </svg>
       <div class="key" id="key">
         <button data-part="bee" aria-pressed="false"><i style="background:var(--bee)"></i>Bees</button>
@@ -177,38 +177,38 @@ footer{border-top:1px solid var(--rule);padding:20px 0 40px;font-size:13px;color
         <button data-part="mite-r" aria-pressed="false"><i style="background:var(--mite-soft)"></i>Mites in cells</button>
         <button data-part="brood" aria-pressed="false"><i style="background:var(--brood)"></i>Brood season</button>
         <button data-part="pin" aria-pressed="false"><i style="background:var(--accent);width:4px"></i>Treatment</button>
-        <button data-part="gap" aria-pressed="false"><i style="background:none;border-top:2px dashed var(--danger);height:0;width:16px"></i>The dose it never reached</button>
+        <button data-part="gap" aria-pressed="false"><i style="background:none;border-top:2px dashed var(--danger);height:0;width:16px"></i>Missed treatment</button>
       </div>
-      <p class="explain" id="explain">Click a label to find it on the wheel.</p>
-      <div class="speed" id="speed" role="group" aria-label="Playback speed"><span>Speed</span><button data-x="0">❚❚</button><button data-x="0.5">0.5×</button><button data-x="1" aria-pressed="true">1×</button><button data-x="2">2×</button><button data-x="4">4×</button><button data-x="8">8×</button></div>
+      <p class="explain" id="explain">Click a label to highlight it on the wheel.</p>
+      <div class="speed" id="speed" role="group" aria-label="Playback speed"><span>Speed</span><button data-x="0" aria-label="Pause">❚❚</button><button data-x="0.5">0.5×</button><button data-x="1" aria-pressed="true">1×</button><button data-x="2">2×</button><button data-x="4">4×</button><button data-x="8">8×</button></div>
     </div>
 
     <div class="side">
       <div class="group">
-        <h2>Your plan</h2>
-        <div class="row"><span class="lab">Two doses</span>
-          <button class="chip" data-preset="245,294">Sep + Oct (our pick)</button>
+        <h2>Treatment dates</h2>
+        <div class="row"><span class="lab">Presets</span>
+          <button class="chip" data-preset="245,294">Sep + Oct</button>
           <button class="chip" data-preset="20,105">Jan + Apr</button>
-          <button class="chip" data-preset="">None</button>
+          <button class="chip" data-preset="">No treatment</button>
         </div>
         <p class="pins" id="pins"></p>
-        <p class="tip">Or click the wheel's rim to move a dose.</p>
+        <p class="tip">Click the rim to set a date. Once both are set, clicking moves the nearest one.</p>
       </div>
       <div class="group">
-        <h2>The colony</h2>
+        <h2>Model settings</h2>
         <div class="row"><span class="lab">Mites arrive</span><select id="intro"><option value="35">early February</option><option value="125" selected>early May</option><option value="200">mid July</option><option value="280">early October</option></select>
           <span class="lab" style="min-width:auto;margin-left:8px">per 100 bees</span><select id="load"><option value="1">1 mite</option><option value="5" selected>5 mites</option><option value="15">15 mites</option></select></div>
-        <div class="row"><span class="lab">Mite harm</span><select id="law"><option value="mass_action" selected>scales with all mites</option><option value="mass_phoretic">scales with mites on bees</option><option value="ratio">scales with mites per bee (small colonies suffer more)</option></select></div>
+        <div class="row"><span class="lab">Damage depends on</span><select id="law"><option value="mass_action" selected>Total mite count</option><option value="mass_phoretic">Mites on adult bees</option><option value="ratio">Mites per adult bee</option></select></div>
       </div>
       <div class="group">
-        <h2>Result</h2>
+        <h2>How the colony is doing</h2>
         <div class="result">
-          <div><div class="q">Adult bees now</div><div class="a" id="r1"></div><div class="s" id="r1s"></div></div>
-          <div><div class="q">Mites now</div><div class="a" id="r2"></div><div class="s" id="r2s"></div></div>
-          <div><div class="q">A few mites after a year</div><div class="a" id="r3"></div><div class="s" id="r3s"></div></div>
+          <div><div class="q">Adult bees</div><div class="a" id="r1"></div><div class="s" id="r1s"></div></div>
+          <div><div class="q">Mites</div><div class="a" id="r2"></div><div class="s" id="r2s"></div></div>
+          <div><div class="q">Mite growth from a small infestation</div><div class="a" id="r3"></div><div class="s" id="r3s"></div></div>
         </div>
         <div id="race"></div>
-        <p class="tip">Green: yours. Dashed: our pick. Grey: no treatment. Red band: under 1,000 bees.</p>
+        <p class="tip">Green shows your dates. The dashed line uses Sep + Oct, and grey shows no treatment. The red band is below 1,000 adult bees.</p>
       </div>
     </div>
   </div>
@@ -216,27 +216,27 @@ footer{border-top:1px solid var(--rule);padding:20px 0 40px;font-size:13px;color
   <section class="why">
     <div class="cols">
       <div>
-        <h3>Summer doses miss</h3>
-        <p>In summer most mites hide in capped brood cells, where treatment can't reach.</p>
+        <h3>Why summer is tricky</h3>
+        <p>During brood season, many mites spend part of their time under wax. A dose only reaches the ones on adult bees.</p>
       </div>
       <div>
-        <h3>Fewer mites ≠ a living colony</h3>
-        <p>Winter doses shrink mites year on year, but a colony infested in May dies in December, before the first dose.</p>
+        <h3>January can be too late</h3>
+        <p>Jan + Apr can bring a small mite population down over a year. In the default May run, the colony collapses on 4 December. The first dose is set for 21 January.</p>
       </div>
       <div>
-        <h3>Our pick has limits</h3>
-        <p>It assumes mites arrive in May. Change that, or how mites harm bees, and the best days change.</p>
+        <h3>Try moving the infestation date</h3>
+        <p>With the default May start, the colony on Sep + Oct survives the ten-year run. Change when the mites arrive or how we count the damage and try those dates again.</p>
       </div>
     </div>
     <div style="margin-top:32px">
-      <h3 style="font-size:19px;margin-bottom:6px">Across 256 scenarios</h3>
+      <h3 style="font-size:19px;margin-bottom:6px">What happened in 256 runs</h3>
       <div class="bars" id="bars"></div>
-      <p class="note">Ten years each. Weak: under 1,000 bees for two weeks. Check: inspect monthly, treat above 3 mites per 100 bees.</p>
+      <p class="note">Each run covers ten years. A colony counts as weak if it spends at least two weeks below 1,000 adult bees. For the monthly checks, we treat when there are more than 3 mites per 100 bees.</p>
     </div>
   </section>
 </main>
 <footer><div class="wrap">
-  DESE71019 Modelling and Simulation, Imperial College London, 2026. Model after Khoury et al. (2011), Booton et al. (2017), Martin (1998). Each dose kills 95% of mites on bees and 2% of bees.
+  DESE71019 Modelling and Simulation, Imperial College London, 2026. We based the model on Khoury et al. (2011), Booton et al. (2017) and Martin (1998). In the model, a dose kills 95% of the mites on adult bees and 2% of the bees.
 </div></footer>
 
 <script>
@@ -382,8 +382,8 @@ function recompute(){
   run=colony(S.days,S.intro,S.law,S.load);recRun=colony(REC,S.intro,S.law,S.load);noneRun=colony([],S.intro,S.law,S.load);
   factor=S.days.length?annualFactor([...S.days].sort((a,b)=>a-b)):annualFactor([]);
   $('r3').innerHTML='×'+(factor<10?factor.toFixed(2):fmt(factor))+(factor<1?'<span class="dn">↓</span>':'<span class="up" style="color:var(--danger)">↑</span>');
-  $('r3s').textContent=factor<1?'year on year':'year on year';
-  $('pins').innerHTML=S.days.length?'Doses on '+[...S.days].sort((a,b)=>a-b).map(d=>'<b>'+dateOf(d)+'</b>').join(' and '):'No treatment';
+  $('r3s').textContent='after one year';
+  $('pins').innerHTML=S.days.length?'Treat on '+[...S.days].sort((a,b)=>a-b).map(d=>'<b>'+dateOf(d)+'</b>').join(' and '):'No treatment';
   document.querySelectorAll('[data-preset]').forEach(b=>{const v=b.dataset.preset,on=v===[...S.days].sort((a,b)=>a-b).join(',');b.setAttribute('aria-pressed',String(on));b.classList.toggle('rec',v==='245,294');});
   loopT=S.intro;
   if(reduced)frame(run.collapse??S.intro+3*365);else frame(loopT);
@@ -406,14 +406,14 @@ function frame(t){
   G.miteP.setAttribute('d',ring(win.map(q=>[q[0],q[2],q[3]]),()=>R0-1,q=>R0-1-miteDepth(q[1]+q[2])*(q[1]/Math.max(q[1]+q[2],1e-9))));
   const [hx,hy]=pt(t,RB+2);G.hand.setAttribute('x2',hx);G.hand.setAttribute('y2',hy);G.dot.setAttribute('cx',hx);G.dot.setAttribute('cy',hy);
   G.year.textContent='Year '+(Math.floor(t/365)-Math.floor(S.intro/365)+1);G.date.textContent=dateOf(t);
-  G.bees.textContent=dead?'Colony collapsed on '+dateOf(run.collapse):fmt(round(s[1]))+' adult bees';
-  const tot=s[2]+s[3];G.mites.textContent=dead?(t-run.collapse<120?'time keeps moving':''):fmt(round(tot))+' mites, '+Math.round(100*s[3]/Math.max(tot,1e-9))+'% hidden in cells';
+  G.bees.textContent=dead?'Collapsed '+dateOf(run.collapse):fmt(round(s[1]))+' adult bees';
+  const tot=s[2]+s[3];G.mites.textContent=dead?'':fmt(round(tot))+' mites, '+Math.round(100*s[3]/Math.max(tot,1e-9))+'% in brood cells';
   G.death.innerHTML='';let missLabel=null;
   if(dead){const [cx,cy]=pt(run.collapse,R0+18);el('path',{d:`M${cx-7} ${cy-7}L${cx+7} ${cy+7}M${cx+7} ${cy-7}L${cx-7} ${cy+7}`,stroke:'var(--danger)','stroke-width':3,'stroke-linecap':'round'},G.death);
-    const [tx,ty]=pt(run.collapse,R0+80);el('text',{x:tx,y:ty+4,'text-anchor':'middle',style:'font-size:13px;font-weight:500;fill:var(--danger)'},G.death,'collapsed '+dateOf(run.collapse));
+    const [tx,ty]=pt(run.collapse,R0+80);el('text',{x:tx,y:ty+4,'text-anchor':'middle',style:'font-size:13px;font-weight:500;fill:var(--danger)'},G.death,'Lost on '+dateOf(run.collapse));
     const miss=nextDoseOf(S.days,run.collapse);
     if(miss!=null){const upto=Math.min(t,miss);if(upto>run.collapse+.5)G.gap.setAttribute('d',arc(run.collapse,upto,R0+36));else G.gap.setAttribute('d','');
-      const [lx,ly]=pt(run.collapse+(miss-run.collapse)/2,R0+54);G.gapLab.setAttribute('x',lx);G.gapLab.setAttribute('y',ly+4);G.gapLab.textContent=t>=miss?Math.round(miss-run.collapse)+' days short':'';
+      const [lx,ly]=pt(run.collapse+(miss-run.collapse)/2,R0+54);G.gapLab.setAttribute('x',lx);G.gapLab.setAttribute('y',ly+4);G.gapLab.textContent=t>=miss?Math.round(miss-run.collapse)+' days too late':'';
       if(t>=miss)missLabel=doy(miss);}}
   else{G.gap.setAttribute('d','');G.gapLab.textContent='';}
   if(FOCUS)drawNote(FOCUS,t,dead);
@@ -421,8 +421,8 @@ function frame(t){
   drawRace(t);
   /* live numbers with a trend arrow (compared with two weeks earlier) */
   const prev=at(run,Math.max(S.intro,end-14)),arr=(now,was,goodUp)=>now>was*1.01?`<span class="${goodUp?'up':'dn'}">↑</span>`:now<was*.99?`<span class="${goodUp?'dn':'up'}">↓</span>`:'';
-  if(dead){$('r1').innerHTML='0<span class="dn">✕</span>';$('r1s').textContent='since '+dateOf(run.collapse);$('r2').textContent='–';$('r2s').textContent='';}
-  else{$('r1').innerHTML=fmt(round(s[1]))+arr(s[1],prev[1],true);$('r1s').textContent='lowest so far '+fmt(round(minSoFar(run,end)));
+  if(dead){$('r1').innerHTML='0<span class="dn">✕</span>';$('r1s').textContent='from '+dateOf(run.collapse);$('r2').textContent='–';$('r2s').textContent='';}
+  else{$('r1').innerHTML=fmt(round(s[1]))+arr(s[1],prev[1],true);$('r1s').textContent='Low so far '+fmt(round(minSoFar(run,end)));
     $('r2').innerHTML=fmt(round(s[2]+s[3]))+arr(s[2]+s[3],prev[2]+prev[3],false);$('r2s').textContent=Math.round(100*s[3]/Math.max(s[2]+s[3],1e-9))+'% in cells';}
 }
 /* never stops: time runs on forever, and the simulation is extended a few years at a time */
@@ -441,18 +441,18 @@ $('law').addEventListener('change',e=>{S.law=e.target.value;recompute();});
 $('load').addEventListener('change',e=>{S.load=+e.target.value;recompute();});
 
 /* ============ archived 256-scenario summary ============ */
-$('bars').innerHTML=[['None','',256,256],['Jan + Apr','',243,256],['Sep + Oct','our pick',1,156],['Check, max 2 a year','',37,256],['Check, no limit','~3 doses a year',0,0]]
-  .map(r=>`<div class="r"><div>${r[0]}<small>${r[1]}</small></div><div class="bar"><i class="d" style="width:${r[3]/2.56}%"></i><i class="c" style="width:${r[2]/2.56}%"></i></div><div class="v">${r[2]} dead, ${r[3]} weak</div></div>`).join('');
+$('bars').innerHTML=[['No treatment','',256,256],['Jan + Apr','',243,256],['Sep + Oct','',1,156],['Monthly checks, up to 2 doses a year','',37,256],['Monthly checks, no limit','~3 doses a year',0,0]]
+  .map(r=>`<div class="r"><div>${r[0]}<small>${r[1]}</small></div><div class="bar"><i class="d" style="width:${r[3]/2.56}%"></i><i class="c" style="width:${r[2]/2.56}%"></i></div><div class="v">${r[2]} lost, ${r[3]} weak</div></div>`).join('');
 
 /* legend: click a tag to light up that part of the wheel and label it */
 const EXPLAIN={
-  bee:'Thicker = more bees. Pale green: a mite-free colony.',
-  'mite-p':'Mites on bees. The only ones a dose can kill.',
-  'mite-r':'Mites breeding in capped cells. Out of reach.',
-  brood:'Mid April to mid October: mites can breed.',
-  pin:'Your two doses.',
-  gap:'Days between collapse and the next dose. Try Jan + Apr.'};
-const NAME={bee:'Bees','mite-p':'Mites on bees','mite-r':'Mites in cells',brood:'Brood season',pin:'Treatment',gap:'Missed dose'};
+  bee:'A thicker green ring means more bees. The pale green ring is the same colony starting without mites.',
+  'mite-p':'A dose kills most of the mites riding on adult bees.',
+  'mite-r':'Mites can breed under the wax cap, where a dose cannot reach them.',
+  brood:'In this model, the colony raises brood from mid-April to mid-October.',
+  pin:'The green pins mark your treatment dates.',
+  gap:'This shows how many days the colony would have had to survive to reach its next dose. Try Jan + Apr.'};
+const NAME={bee:'Bees','mite-p':'Mites on bees','mite-r':'Mites in cells',brood:'Brood season',pin:'Treatment',gap:'Missed treatment'};
 let FOCUS=null;
 function drawNote(part,t,dead){G.note.innerHTML='';let a=null;
   if(part==='bee')a=pt(172,R0+44);
@@ -472,7 +472,7 @@ function drawNote(part,t,dead){G.note.innerHTML='';let a=null;
 function setFocus(part){FOCUS=FOCUS===part?null:part;
   document.querySelectorAll('#key button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.part===FOCUS)));
   W.classList.toggle('focus',!!FOCUS);W.querySelectorAll('[data-part]').forEach(e=>e.classList.toggle('on',e.dataset.part===FOCUS));
-  $('explain').textContent=FOCUS?EXPLAIN[FOCUS]:'Click a label to find it on the wheel.';if(!FOCUS)G.note.innerHTML='';
+  $('explain').textContent=FOCUS?EXPLAIN[FOCUS]:'Click a label to highlight it on the wheel.';if(!FOCUS)G.note.innerHTML='';
   if(reduced&&run)frame(run.collapse??S.intro+3*365);}
 document.querySelectorAll('#key button').forEach(b=>b.addEventListener('click',()=>setFocus(b.dataset.part)));
 
