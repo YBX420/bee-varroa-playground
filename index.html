@@ -102,15 +102,24 @@ footer{border-top:1px solid var(--rule);padding:20px 0 40px;font-size:13px;color
   .cols{grid-template-columns:minmax(0,1fr)}
   .bars .r{grid-template-columns:minmax(0,1fr) 150px}.bars .r .bar{grid-column:1/-1;grid-row:2}
 }
+/* Let the hive fill the first viewport before the reader reaches the simulation. */
+.hive-frame{height:100vh;height:100svh;overflow:hidden;background:#39220f}
+.hive-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:55% 55%;transform-origin:74% 62%}
+@media (prefers-reduced-motion:no-preference){
+    .hive-opening{height:135vh;height:135svh}
+    .hive-frame{position:sticky;top:0}
+    .hive-frame img{transform:scale(var(--hive-zoom,1))}
+}
 </style>
-<link rel="stylesheet" href="intro/system.css">
 </head>
 <body>
+<div class="hive-opening"><div class="hive-frame">
+  <img src="intro/colony.webp" width="1672" height="941" alt="Workers tend larvae among open and capped brood cells. A reddish Varroa mite rides on the abdomen of the worker in the right foreground." fetchpriority="high">
+</div></div>
 <header class="top"><div class="wrap">
   <h1>Two mite treatments a year: which days?</h1>
     <p>Mites arrive in early May. Pick two treatment days. Does the colony survive?</p>
 </div></header>
-<section class="colony-atlas" id="colonyAtlas" aria-labelledby="systemHeading"></section>
 
 <main class="wrap">
   <div class="play" id="yearWheel">
@@ -187,9 +196,17 @@ footer{border-top:1px solid var(--rule);padding:20px 0 40px;font-size:13px;color
   DESE71019 Modelling and Simulation, Imperial College London, 2026. Model after Khoury et al. (2011), Booton et al. (2017), Martin (1998). Each dose kills 95% of mites on bees and 2% of bees.
 </div></footer>
 
-<script src="intro/system.js"></script>
 <script>
 "use strict";
+const opening=document.querySelector('.hive-opening'),hiveFrame=opening.firstElementChild;
+function zoomHive(){
+  const distance=opening.offsetHeight-hiveFrame.offsetHeight;
+  const fraction=distance>0?Math.min(1,Math.max(0,-opening.getBoundingClientRect().top/distance)):0;
+  hiveFrame.style.setProperty('--hive-zoom',String(1+.18*fraction));
+}
+addEventListener('scroll',zoomHive,{passive:true});
+addEventListener('resize',zoomHive);
+zoomHive();
 /* ============ model: same equations and parameters as the project notebook ============ */
 const P={L0:2000,w:27000,alpha:.25,sigma:.75,m:.1,k:.1,phi:.402,gamma:1e-7,eps:.6,psi:172,se:1/11.75,delta:.006,deltaW:.002,gm:8e-6,nu:1.42,Nref:25000,fref:.35};
 const CMID={ratio:.141,mass_phoretic:.141,mass_action:2.085};
@@ -230,20 +247,14 @@ function makeRun(o){
 function extendRun(run,to){const o=run.o;let y=run.y,day=run.day;
   for(;day<to&&run.collapse==null;day++){
     if(o.days.includes(doy(day))){y=[y[0]*.98,y[1]*.98,y[2]*.05,y[3]];run.acts.push(day);}
-    run.pts.push([day,y[0]+y[1],y[2],y[3],y[0],y[1]]);
+    run.pts.push([day,y[0]+y[1],y[2],y[3]]);
     const pc=pieces(day);
     for(let j=0;j<pc.length-1&&run.collapse==null;j++){const b=pc[j+1],oo={law:o.law,c:CMID[o.law],brood:broodOn((pc[j]+b)/2)};let t=pc[j];
       while(t<b-1e-12){const N0=y[0]+y[1],bb=harm(o.law,CMID[o.law],N0,y[2],y[3]),h=Math.min(.1,.4/(1+bb),b-t),yn=rk4(t,y,h,oo),N1=yn[0]+yn[1];
         if(N0>=1000&&N1<1000){const tc=t+h*(N0-1000)/(N0-N1);if(run.cross==null)run.cross=tc;run.below=tc;}
         if(N0<1000&&N1>=1000)run.below=null;
         if(run.below!=null&&run.dip==null&&t+h-run.below>=14)run.dip=run.below+14;
-        if(N1<=1){
-          const fraction=N0>1?(N0-1)/(N0-N1):0;
-          run.collapse=t+h*fraction;
-          y=y.map((v,i)=>v+fraction*(yn[i]-v));
-          run.pts.push([run.collapse,1,y[2],y[3],y[0],y[1]]);
-          break;
-        }
+        if(N1<=1){run.collapse=N0>1?t+h*(N0-1)/(N0-N1):t;y=yn;run.pts.push([run.collapse,1,y[2],y[3]]);break;}
         if(N1<run.minN)run.minN=N1;y=yn;t+=h;}}
   }
   run.y=y;run.day=day;}
@@ -340,7 +351,6 @@ function recompute(){
   $('r3s').textContent=factor<1?'year on year':'year on year';
   $('pins').innerHTML=S.days.length?'Doses on '+[...S.days].sort((a,b)=>a-b).map(d=>'<b>'+dateOf(d)+'</b>').join(' and '):'No treatment';
   document.querySelectorAll('[data-preset]').forEach(b=>{const v=b.dataset.preset,on=v===[...S.days].sort((a,b)=>a-b).join(',');b.setAttribute('aria-pressed',String(on));b.classList.toggle('rec',v==='245,294');});
-  refreshAtlas(run,S.law);
   loopT=S.intro;
   if(reduced)frame(run.collapse??S.intro+3*365);else frame(loopT);
 }
@@ -391,7 +401,6 @@ function setDay(d){d=Math.round(doy(d))%365;if(S.days.length<2){S.days=[...S.day
 W.addEventListener('click',ev=>{const r=W.getBoundingClientRect(),x=(ev.clientX-r.left)*508/r.width-24-CX,y=(ev.clientY-r.top)*508/r.height-24-CY,rr=Math.hypot(x,y);if(rr<R0-RM-6||rr>RB+30)return;
   let a=Math.atan2(y,x)+Math.PI/2;if(a<0)a+=2*Math.PI;setDay(a/(2*Math.PI)*365);});
 W.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key)||!S.days.length)return;e.preventDefault();const s=[...S.days].sort((a,b)=>a-b);S.days=[s[0],doy(s[1]+(e.key==='ArrowRight'?7:-7))];recompute();});
-const refreshAtlas=mountColonyAtlas();
 document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{S.days=b.dataset.preset?b.dataset.preset.split(',').map(Number):[];recompute();}));
 $('intro').addEventListener('change',e=>{S.intro=+e.target.value;recompute();});
 $('law').addEventListener('change',e=>{S.law=e.target.value;recompute();});
