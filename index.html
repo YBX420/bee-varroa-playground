@@ -102,20 +102,63 @@ footer{border-top:1px solid var(--rule);padding:20px 0 40px;font-size:13px;color
   .cols{grid-template-columns:minmax(0,1fr)}
   .bars .r{grid-template-columns:minmax(0,1fr) 150px}.bars .r .bar{grid-column:1/-1;grid-row:2}
 }
-/* Let the hive fill the first viewport before the reader reaches the simulation. */
-.hive-frame{height:100vh;height:100svh;overflow:hidden;background:#39220f}
-.hive-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:55% 55%;transform-origin:74% 62%}
-@media (prefers-reduced-motion:no-preference){
-    .hive-opening{height:135vh;height:135svh}
-    .hive-frame{position:sticky;top:0}
-    .hive-frame img{transform:scale(var(--hive-zoom,1))}
-}
 </style>
+<link rel="stylesheet" href="intro/story.css">
 </head>
 <body>
-<div class="hive-opening"><div class="hive-frame">
-  <img src="intro/colony.webp" width="1672" height="941" alt="Workers tend larvae among open and capped brood cells. A reddish Varroa mite rides on the abdomen of the worker in the right foreground." fetchpriority="high">
-</div></div>
+<section class="hive-story" aria-label="A Varroa mite’s trip through the hive">
+  <div class="hive-stage" aria-hidden="true"></div>
+  <div class="hive-script">
+    <div class="hive-beat">
+      <img src="intro/ride.webp" width="1672" height="941" alt="A smug red mite rides on a golden block-built bee above an open brood cell." fetchpriority="high" decoding="async">
+      <div class="hive-caption">
+        <h2>The stowaway</h2>
+        <p>A Varroa mite catches a ride on a worker bee headed for the nursery.</p>
+      </div>
+      <div class="hive-controls">
+        <span>Scroll to follow the mite ↓</span>
+        <a href="#yearWheel">Go to the simulation ↓</a>
+      </div>
+    </div>
+    <div class="hive-beat">
+      <img src="intro/enter.webp" width="1672" height="941" alt="The red mite climbs down the wax rim toward a curled larva." loading="lazy" decoding="async">
+      <div class="hive-caption">
+        <h2>Just before closing</h2>
+        <p>The mite slips off the bee and crawls into a brood cell before the workers seal it.</p>
+      </div>
+    </div>
+    <div class="hive-beat">
+      <img src="intro/seal.webp" width="1672" height="941" alt="A cutaway shows the wax cap over a developing bee, a mother mite and her eggs." loading="lazy" decoding="async">
+      <div class="hive-caption">
+        <h2>A room with a lid</h2>
+        <p>Under the wax cap, the larva becomes a pupa. The mite lays eggs in the same cell.</p>
+      </div>
+    </div>
+    <div class="hive-beat">
+      <img src="intro/dose.webp" width="1672" height="941" alt="Blue treatment particles reach a mite on a worker bee while the mites beneath the intact wax cap stay sheltered." loading="lazy" decoding="async">
+      <div class="hive-caption">
+        <h2>“Missed me.”</h2>
+        <p>A dose kills most mites riding on adult bees. The ones under wax survive.</p>
+      </div>
+    </div>
+    <div class="hive-beat">
+      <img src="intro/emerge.webp" width="1672" height="941" alt="A sleepy-looking new bee climbs through a broken wax cap carrying the mother mite and a smaller daughter." loading="lazy" decoding="async">
+      <div class="hive-caption">
+        <h2>The sleepy rookie</h2>
+        <p>Around day 21, the new bee chews its way out. The mother mite and any surviving daughters hitch a ride.</p>
+      </div>
+    </div>
+    <div class="hive-beat">
+      <img src="intro/winter.webp" width="1672" height="941" alt="Workers huddle by empty cells in the winter hive while blue treatment particles sweep toward mites on their backs." loading="lazy" decoding="async">
+      <div class="hive-caption">
+        <h2>No hiding place</h2>
+        <p>In broodless winter, mites lose their shelter. The same dose can reach nearly all of them in the model.</p>
+        <a href="#yearWheel">Choose your treatment days ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="intro/story.js" defer></script>
 <header class="top"><div class="wrap">
   <h1>Two mite treatments a year: which days?</h1>
     <p>Mites arrive in early May. Pick two treatment days. Does the colony survive?</p>
@@ -198,15 +241,6 @@ footer{border-top:1px solid var(--rule);padding:20px 0 40px;font-size:13px;color
 
 <script>
 "use strict";
-const opening=document.querySelector('.hive-opening'),hiveFrame=opening.firstElementChild;
-function zoomHive(){
-  const distance=opening.offsetHeight-hiveFrame.offsetHeight;
-  const fraction=distance>0?Math.min(1,Math.max(0,-opening.getBoundingClientRect().top/distance)):0;
-  hiveFrame.style.setProperty('--hive-zoom',String(1+.18*fraction));
-}
-addEventListener('scroll',zoomHive,{passive:true});
-addEventListener('resize',zoomHive);
-zoomHive();
 /* ============ model: same equations and parameters as the project notebook ============ */
 const P={L0:2000,w:27000,alpha:.25,sigma:.75,m:.1,k:.1,phi:.402,gamma:1e-7,eps:.6,psi:172,se:1/11.75,delta:.006,deltaW:.002,gm:8e-6,nu:1.42,Nref:25000,fref:.35};
 const CMID={ratio:.141,mass_phoretic:.141,mass_action:2.085};
