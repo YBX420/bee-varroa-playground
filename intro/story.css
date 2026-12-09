@@ -38,17 +38,23 @@
 }
 .hive-caption h2 {
   color: inherit;
-  font: 800 clamp(34px, 4.65vw, 80px)/1.02 ui-monospace, Consolas, monospace;
-  letter-spacing: -.075em;
+  font: 720 clamp(38px, 4.7vw, 78px)/1.06 var(--font-display);
+  letter-spacing: -.045em;
   text-wrap: balance;
 }
-:lang(zh-CN) .hive-caption h2 { font-size: clamp(35px, 4.2vw, 76px); line-height: 1.15; letter-spacing: -.035em; }
+:lang(zh-CN) .hive-caption h2 {
+  font-size: clamp(35px, 4vw, 70px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -.01em;
+}
+.hive-caption h2 span { white-space: nowrap; }
 .hive-caption p {
-  margin: 23px 0 0;
+  margin: 18px 0 0;
   max-width: 28em;
   color: #ffedd4;
-  font-size: clamp(17px, 1.55vw, 25px);
-  line-height: 1.5;
+  font-size: clamp(17px, 1.4vw, 23px);
+  line-height: 1.55;
 }
 .hive-caption a { display: inline-block; margin-top: 24px; color: #fff4db; text-underline-offset: .28em; }
 .hive-controls {
